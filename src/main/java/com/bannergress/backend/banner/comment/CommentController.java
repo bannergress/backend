@@ -71,12 +71,12 @@ class CommentController {
      * Deletes a comment for a banner.
      *
      * @param bannerId Banner ID.
-     * @param id       Comment ID to delete.
+     * @param uuid     Comment ID to delete.
      */
     @RolesAllowed(Roles.MANAGE_COMMENTS)
     @DeleteMapping("/bnrs/{bannerId}/comments/{uuid}")
     public void delete(@PathVariable String bannerId, @PathVariable UUID uuid) {
-        commentService.delete(uuid);
+        commentService.delete(uuid, getBanner(bannerId));
     }
 
     private Banner getBanner(String bannerId) {
